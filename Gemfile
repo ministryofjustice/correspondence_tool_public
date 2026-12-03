@@ -39,7 +39,7 @@ group :test do
   gem "selenium-webdriver"
   gem "shoulda-matchers"
   gem "simplecov"
-  gem "site_prism", "~> 5.1"
+  gem "site_prism", "~> 6.0"
   gem "timecop"
 end
 
