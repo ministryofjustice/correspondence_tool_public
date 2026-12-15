@@ -77,6 +77,11 @@ RSpec.configure do |config|
   config.include FactoryBot::Syntax::Methods
   config.include AskTool::Pages::Application
 
+  # Chrome 158 rejects Capybara's wildcard storage reset; a fresh browser also isolates storage.
+  config.after(:each, :js, type: :feature) do
+    Capybara.current_session.driver.quit
+  end
+
   # Remove this line if you're not using ActiveRecord or ActiveRecord fixtures
   config.fixture_paths = Rails.root.join("spec/fixtures")
 
