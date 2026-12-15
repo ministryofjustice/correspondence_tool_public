@@ -31,7 +31,7 @@ feature "Submit a general enquiry" do
   scenario 'User should start at the service "Start page"' do
     start_page.load
     expect(start_page.title).to eq "Start - Contact the Ministry of Justice"
-    expect(start_page).to have_content("Help us make this service better. Give us your feedback.")
+    expect(start_page).to have_text("Help us make this service better. Give us your feedback.")
 
     expect(start_page).to have_related_items
     expect(start_page.related_items).to have_find_a_court
@@ -67,8 +67,8 @@ feature "Submit a general enquiry" do
 
     no_content = search_page.self_serviced_radio_copy
 
-    expect(no_content).to have_content("Thank you for using this service")
-    expect(no_content).to have_content("You are free to close this window or do something else:")
+    expect(no_content).to have_text("Thank you for using this service")
+    expect(no_content).to have_text("You are free to close this window or do something else:")
     expect(no_content).to have_link("Start again with a new reason for contacting MoJ", href: "/")
     expect(no_content).to have_link("Give feedback on this service (takes 30 seconds)", href: "https://forms.cloud.microsoft/e/iTy3Xm6BWS")
     expect(no_content).to have_link("Return to the Ministry of Justice home page", href: "https://www.gov.uk/government/organisations/ministry-of-justice")
@@ -97,7 +97,7 @@ feature "Submit a general enquiry" do
                                     message)
 
     success_messages.each do |success_message|
-      expect(page).to have_content(success_message)
+      expect(page).to have_text(success_message)
     end
 
     expect(Correspondence.count).to eq 1
@@ -116,7 +116,7 @@ feature "Submit a general enquiry" do
 
     topic_page.search_govuk("")
 
-    expect(topic_page.text).to have_content(topic_error)
+    expect(topic_page.text).to have_text(topic_error)
 
     expect(search_page.title).to eq "Error: Topic search - Contact the Ministry of Justice"
 
@@ -154,7 +154,7 @@ feature "Submit a general enquiry" do
                                     message)
 
     success_messages.each do |success_message|
-      expect(page).to have_content(success_message)
+      expect(page).to have_text(success_message)
     end
 
     expect(Correspondence.count).to eq 1

@@ -102,6 +102,8 @@ ignore_unused:
   - 'helpers.{fieldset,hint,label}.*'
   # Default date/time format used in the email templates
   - '{date,time}.formats.default'
+  # Cookie confirmation keys are selected dynamically.
+  - 'cookies.result.{accept,reject}'
 
 ## Exclude these keys from the `i18n-tasks eq-base' report:
 # ignore_eq_base:
