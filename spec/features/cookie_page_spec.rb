@@ -8,8 +8,8 @@ RSpec.feature "Cookies page", type: :feature do
   scenario "User does not want to accept analytics cookies" do
     choose "No"
     click_button "Save cookie settings"
-    expect(page).not_to have_content("We use some essential cookies to make this service work.")
-    expect(page).to have_content("You've rejected analytics cookies. You can change your cookie settings at any time.")
+    expect(page).to have_no_text("We use some essential cookies to make this service work.")
+    expect(page).to have_text("You've rejected analytics cookies. You can change your cookie settings at any time.")
     expect(page).to have_css(".govuk-notification-banner--success")
     within(".govuk-form-group") do
       expect(page).to have_checked_field("consent-reject-field")
@@ -19,8 +19,8 @@ RSpec.feature "Cookies page", type: :feature do
   scenario "User wants to accept analytics cookies" do
     choose "Yes"
     click_button "Save cookie settings"
-    expect(page).not_to have_content("We use some essential cookies to make this service work.")
-    expect(page).to have_content("You've accepted analytics cookies.")
+    expect(page).to have_no_text("We use some essential cookies to make this service work.")
+    expect(page).to have_text("You've accepted analytics cookies.")
     expect(page).to have_css(".govuk-notification-banner--success")
     within(".govuk-form-group") do
       expect(page).to have_checked_field("consent-accept-field")

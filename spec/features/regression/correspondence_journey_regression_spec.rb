@@ -28,8 +28,8 @@ feature "Full correspondence journey regression" do
     search_page.send_correspondence(name, email, message)
 
     expect(confirmation_page).to be_displayed
-    expect(page).to have_content("One more step...")
-    expect(page).to have_content("We've sent an email to #{email}")
+    expect(page).to have_text("One more step...")
+    expect(page).to have_text("We've sent an email to #{email}")
     expect(page).to match_screenshot("regression/confirmation_page")
 
     correspondence = Correspondence.last
@@ -44,8 +44,8 @@ feature "Full correspondence journey regression" do
     visit correspondence_authentication_path(correspondence.uuid)
 
     expect(authenticate_page).to be_displayed
-    expect(page).to have_content("Your message has been sent")
-    expect(page).to have_content("We will review your message and reply to your email address.")
+    expect(page).to have_text("Your message has been sent")
+    expect(page).to have_text("We will review your message and reply to your email address.")
     expect(page).to have_link("Return to the Ministry of Justice homepage")
     expect(page).to match_screenshot("regression/authenticate_page")
 
