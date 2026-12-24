@@ -34,7 +34,7 @@ group :test do
   gem "capybara", ">= 3.35.3"
   gem "capybara-screenshot-diff", "~> 1.15"
   gem "chunky_png"
-  gem "i18n-tasks", ">= 1.2.0"
+  gem "i18n-tasks", ">= 1.3.0"
   gem "rails-controller-testing", ">= 1.0.5"
   gem "selenium-webdriver", ">= 4.45.0"
   gem "shoulda-matchers", ">= 8.0.0"
@@ -50,7 +50,7 @@ group :development, :test do
   gem "factory_bot_rails"
   gem "faker"
   gem "pry"
-  gem "rspec-rails", ">= 8.0.5"
+  gem "rspec-rails", ">= 8.1.1"
   gem "rubocop-govuk", ">= 6.0.0", require: false
 end
 
