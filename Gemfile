@@ -46,7 +46,7 @@ end
 group :development, :test do
   gem "awesome_print", "~> 1.7"
   gem "brakeman"
-  gem "debug"
+  gem "debug", ">= 1.11.2"
   gem "factory_bot_rails"
   gem "faker"
   gem "pry"
